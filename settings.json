@@ -1,13 +1,13 @@
 {
-  "name": "AFK Bot",
+  "name": "EVILSMPBOT",
   "bot-account": {
-    "username": "YourBotUsername",
+    "username": "EVILSMPBOT",
     "password": "",
     "type": "offline"
   },
   "server": {
-    "ip": "your.server.ip",
-    "port": 25565,
+    "ip": "EVILIESMP.aternos.me",
+    "port": 38980,
     "version": "",
     "try-creative": false
   },
