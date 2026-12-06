@@ -323,6 +323,12 @@ function addInterval(callback, delay) {
 }
 
 function getReconnectDelay() {
+  if (botState.duplicateLogin) {
+    botState.duplicateLogin = false;
+    const dupDelay = 300000 + Math.floor(Math.random() * 60000);
+    console.log(`[Bot] Duplicate login - waiting ${dupDelay / 1000}s before retrying`);
+    return dupDelay;
+  }
   if (botState.wasThrottled) {
     botState.wasThrottled = false;
     const throttleDelay = 60000 + Math.floor(Math.random() * 60000);
@@ -434,7 +440,10 @@ function createBot() {
       clearAllIntervals();
 
       const reasonStr = String(kickReason).toLowerCase();
-      if (reasonStr.includes('throttl') || reasonStr.includes('wait before reconnect') || reasonStr.includes('too fast')) {
+      if (reasonStr.includes('duplicate_login') || reasonStr.includes('logged in from another location')) {
+        console.log('[Bot] Duplicate login: another client is using this username. Backing off instead of fighting it.');
+        botState.duplicateLogin = true;
+      } else if (reasonStr.includes('throttl') || reasonStr.includes('wait before reconnect') || reasonStr.includes('too fast')) {
         console.log('[Bot] Throttle kick detected');
         botState.wasThrottled = true;
       }
