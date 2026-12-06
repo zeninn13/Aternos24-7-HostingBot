@@ -888,7 +888,7 @@ function chatModule(bot) {
        else if (lowerMsg.includes('nte')) {
         bot.chat(`i love nte`);
 }
-       else if (lowerMsg==='btw' {
+       else if (lowerMsg==='btw') {
         bot.chat(`say btw again, realises `);
 }
        else if (lowerMsg.includes('gf')) {
