@@ -852,8 +852,8 @@ function chatModule(bot) {
 
       if (config.chat?.respond) {
         const lowerMsg = message.toLowerCase();
-        if (lowerMsg.includes('hello') || lowerMsg.includes('hi')) {
-          bot.chat(`Hello, ${username}!`);
+        if (lowerMsg.includes('vz1') || lowerMsg.includes('vortex')) {
+          bot.chat(`What do you want ${username}`);
         }
 
         if (message.startsWith('!tp ')) {
