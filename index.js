@@ -855,6 +855,9 @@ function chatModule(bot) {
         if (lowerMsg.includes('vz1') || lowerMsg.includes('vortex')) {
           bot.chat(`What do you want ${username}`);
         }
+        else if (lowerMsg.includes('bye vz1')) {
+        bot.chat(`goodbye ${username}`);
+}
 
         if (message.startsWith('!tp ')) {
           if (tpWhitelist.includes(username)) {
