@@ -898,8 +898,13 @@ Never claim to have performed actions in the game.`
       );
 
       if (!response.ok) {
-        throw new Error(`Gemini API error: ${response.status}`);
-      }
+  const details = await response.text();
+
+  console.log("[VZAI] Status:", response.status);
+  console.log("[VZAI] Details:", details);
+
+  throw new Error(`Gemini API error: ${response.status}`);
+}
 
       const data = await response.json();
 
