@@ -852,8 +852,8 @@ function chatModule(bot) {
 
       if (config.chat?.respond) {
         const lowerMsg = message.toLowerCase();
-        if (lowerMsg.includes('vzm1') || lowerMsg.includes('vortex')) {
-          bot.chat(`What do you want ${username}`);
+        if (lowerMsg==='vz1' || lowerMsg==='vortex' || lowerMsg==='vortex zero') {
+          bot.chat(`yep, that's my name`);
         }
         else if (lowerMsg.includes('bye vz1')) {
         bot.chat('goodbye ${username}`);
