@@ -856,7 +856,7 @@ function chatModule(bot) {
           bot.chat(`yep, that's my name`);
         }
         else if (lowerMsg.includes('bye vz1')) {
-        bot.chat('goodbye ${username}`);
+        bot.chat('goodbye ${username}');
 }
         else if (lowerMsg.includes('hi vz1') || lowerMsg.includes('hello vz1') || (lowerMsg.includes('yo vz1')) {
          bot.chat(`Wassup ${username}`);
@@ -877,7 +877,7 @@ function chatModule(bot) {
         bot.chat(`hi lol ${username}`);
 }
        else if (lowerMsg.includes('are you gay vz1')) {
-        bot.chat(`hell nah, but ik you are`);
+        bot.chat(`nah, but ik you are`);
 }
        else if (lowerMsg.includes('would you lose vz1')) {
         bot.chat(`Nah,i'd win`);
