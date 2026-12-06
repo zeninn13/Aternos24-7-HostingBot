@@ -1,7 +1,7 @@
 {
-  "name": "EVILSMPBOT",
+  "name": "VZ1",
   "bot-account": {
-    "username": "EVILSMPBOT",
+    "username": "VORTEXZERO1",
     "password": "",
     "type": "offline"
   },
@@ -29,15 +29,14 @@
     "chat-messages": {
       "enabled": true,
       "repeat": true,
-      "repeat-delay": 120,
+      "repeat-delay": 300,
       "messages": [
-        "I'm a regular player",
-        "I like to play Minecraft!"
+        "MY NAME IS VORTEX ZERO MARK-1, IM THE GUARDIAN OF EVILSMP"
       ]
     },
     "chat-log": true,
     "auto-reconnect": true,
-    "auto-reconnect-delay": 2000,
+    "auto-reconnect-delay": 5000,
     "max-reconnect-delay": 120000
   },
   "movement": {
@@ -82,6 +81,6 @@
   },
   "chat": {
     "respond": true,
-    "tpWhitelist": ["YourMinecraftUsername"]
+    "tpWhitelist": ["bbbhuvan235"]
   }
 }
