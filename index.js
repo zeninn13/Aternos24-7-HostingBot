@@ -856,7 +856,7 @@ function chatModule(bot) {
           bot.chat(`yep, that's my name`);
         }
         else if (lowerMsg.includes('bye vz1')) {
-        bot.chat(`goodbye ${username}`);
+        bot.chat(`bye bye ${username}`);
 }
         else if (lowerMsg.includes('hi vz1') || lowerMsg.includes('hello vz1') || lowerMsg.includes('yo vz1')) {
          bot.chat(`Wassup ${username}`);
@@ -868,7 +868,7 @@ function chatModule(bot) {
         bot.chat(`fuck yourself ${username}`);
 }
        else if (lowerMsg.includes('bb')) {
-        bot.chat(`bb mentioned`);
+        bot.chat('bb mentioned');
 }
        else if (lowerMsg.includes('hi lol vz1')) {
         bot.chat(`lol hi ${username}`);
@@ -881,6 +881,54 @@ function chatModule(bot) {
 }
        else if (lowerMsg.includes('would you lose vz1')) {
         bot.chat(`Nah,i'd win`);
+}
+       else if (lowerMsg.includes('lets fight vz1')) {
+        bot.chat('sure, just this once');
+}
+       else if (lowerMsg.includes('nte')) {
+        bot.chat(`i love nte`);
+}
+       else if (lowerMsg==='btw') {
+        bot.chat(`say btw again, realises `);
+}
+       else if (lowerMsg.includes('gf')) {
+        bot.chat(`gimme a gf too T-T`);
+}
+       else if (lowerMsg.includes('tell me a joke vz1')) {
+        bot.chat(`your life`);
+}
+       else if (lowerMsg.includes('how are you vz1')) {
+        bot.chat(`never better, wau?`);
+}
+       else if (lowerMsg.includes('i hate nte')) {
+        bot.chat(`SYBAU ${username}`);
+}
+       else if (lowerMsg.includes('i give up')) {
+        bot.chat(`gay`);
+}
+       else if (lowerMsg.includes('wait')) {
+        bot.chat(`waits`);
+}
+       else if (lowerMsg.includes('watch')) {
+        bot.chat(`watches`);
+}
+       else if (lowerMsg.includes('died')) {
+        bot.chat(`skill issue`);
+}
+       else if (lowerMsg.includes('ola')) {
+        bot.chat(`pasa pasa`);
+}
+       else if (lowerMsg.includes('jarvis')) {
+        bot.chat(`no Jarvis here, only vz1`);
+}
+       else if (lowerMsg.includes('end')) {
+        bot.chat(`end mentioned, enters bb the guardian of the end`);
+}
+       else if (lowerMsg.includes('hmm')) {
+        bot.chat(`hmm`);
+}
+       else if (lowerMsg.includes('me too')) {
+        bot.chat(`me three`);
 }
 
         if (message.startsWith('!tp ')) {
