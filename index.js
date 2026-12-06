@@ -331,7 +331,7 @@ function getReconnectDelay() {
   }
   if (botState.wasThrottled) {
     botState.wasThrottled = false;
-    const throttleDelay = 60000 + Math.floor(Math.random() * 60000);
+    const throttleDelay = 60000;
     console.log(`[Bot] Throttle detected - extended delay: ${throttleDelay / 1000}s`);
     return throttleDelay;
   }
