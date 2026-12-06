@@ -856,9 +856,9 @@ function chatModule(bot) {
           bot.chat(`yep, that's my name`);
         }
         else if (lowerMsg.includes('bye vz1')) {
-        bot.chat('goodbye ${username}');
+        bot.chat(`goodbye ${username}`);
 }
-        else if (lowerMsg.includes('hi vz1') || lowerMsg.includes('hello vz1') || (lowerMsg.includes('yo vz1')) {
+        else if (lowerMsg.includes('hi vz1') || lowerMsg.includes('hello vz1') || lowerMsg.includes('yo vz1')) {
          bot.chat(`Wassup ${username}`);
 }
         else if (lowerMsg.includes('stfu vz1')) {
@@ -868,7 +868,7 @@ function chatModule(bot) {
         bot.chat(`fuck yourself ${username}`);
 }
        else if (lowerMsg.includes('bb')) {
-        bot.chat('bb mentioned`);
+        bot.chat(`bb mentioned`);
 }
        else if (lowerMsg.includes('hi lol vz1')) {
         bot.chat(`lol hi ${username}`);
@@ -881,7 +881,6 @@ function chatModule(bot) {
 }
        else if (lowerMsg.includes('would you lose vz1')) {
         bot.chat(`Nah,i'd win`);
-}
 }
 
         if (message.startsWith('!tp ')) {
