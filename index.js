@@ -840,6 +840,104 @@ function bedModule(bot, mcData) {
 
 function chatModule(bot) {
 
+  const aiHistory = new Map();
+  const aiCooldown = new Map();
+  const aiInFlight = new Set();
+
+  async function replyWithAI(username, question) {
+    const apiKey = process.env.GEMINI_API_KEY;
+
+    if (!apiKey) {
+      bot.chat("My AI brain isn't connected yet!");
+      return;
+    }
+
+    if (aiInFlight.has(username)) return;
+
+    const now = Date.now();
+    if (now - (aiCooldown.get(username) || 0) < 5000) return;
+
+    aiCooldown.set(username, now);
+    aiInFlight.add(username);
+
+    try {
+      const history = aiHistory.get(username) || [];
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-2.5-flash'}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: `You are VZ1, a friendly Minecraft server AI.
+Your personality is witty, funny, casual and knowledgeable.
+You live inside the Minecraft server EVILIESMP.
+You can talk about Minecraft, gaming, technology and general topics.
+Keep responses short, preferably under 35 words.
+The player's username is ${username}.
+Never claim to have performed actions in the game.`
+              }]
+            },
+            contents: [
+              ...history,
+              {
+                role: 'user',
+                parts: [{ text: question }]
+              }
+            ],
+            generationConfig: {
+              temperature: 0.8,
+              maxOutputTokens: 120
+            }
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Gemini API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      const answer = data.candidates?.[0]?.content?.parts
+        ?.map(part => part.text || '')
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!answer) throw new Error('Empty AI response');
+
+      history.push(
+        { role: 'user', parts: [{ text: question }] },
+        { role: 'model', parts: [{ text: answer }] }
+      );
+
+      // Keep the latest 5 conversation exchanges
+      if (history.length > 10) {
+        history.splice(0, history.length - 10);
+      }
+
+      aiHistory.set(username, history);
+
+      if (bot && bot.entity) {
+        bot.chat(answer.slice(0, 220));
+      }
+
+    } catch (error) {
+      console.log('[AI] Error:', error.message);
+      if (bot && bot.entity) {
+        bot.chat("My AI brain is having trouble. Try again later!");
+      }
+    } finally {
+      aiInFlight.delete(username);
+    }
+  }
+
+
   const tpWhitelist = config.chat?.tpWhitelist || [];
 
   bot.on('chat', (username, message) => {
@@ -849,6 +947,16 @@ function chatModule(bot) {
       if (config.discord?.enabled && config.discord?.events?.chat) {
         sendDiscordWebhook(`${username}: ${message}`, 0x7289da);
       }
+
+  const aiMatch = message.match(
+  /^(?:@vzai|vzai)\s*[,:\s]\s*(.+)$/i
+);
+
+  if (config.chat?.respond && aiMatch) {
+    replyWithAI(username, aiMatch[1]);
+    return;
+  }
+
 
       if (config.chat?.respond) {
         const lowerMsg = message.toLowerCase();
