@@ -852,11 +852,36 @@ function chatModule(bot) {
 
       if (config.chat?.respond) {
         const lowerMsg = message.toLowerCase();
-        if (lowerMsg.includes('vz1') || lowerMsg.includes('vortex')) {
+        if (lowerMsg.includes('vzm1') || lowerMsg.includes('vortex')) {
           bot.chat(`What do you want ${username}`);
         }
-        else if (lowerMsg.includes('bye vz')) {
-        bot.chat(`goodbye ${username}`);
+        else if (lowerMsg.includes('bye vz1')) {
+        bot.chat('goodbye ${username}`);
+}
+        else if (lowerMsg.includes('hi vz1') || lowerMsg.includes('hello vz1') || (lowerMsg.includes('yo vz1')) {
+         bot.chat(`Wassup ${username}`);
+}
+        else if (lowerMsg.includes('stfu vz1')) {
+        bot.chat(`you stfu`);
+}
+       else if (lowerMsg.includes('fuck you vz1')) {
+        bot.chat(`fuck yourself ${username}`);
+}
+       else if (lowerMsg.includes('bb')) {
+        bot.chat('bb mentioned`);
+}
+       else if (lowerMsg.includes('hi lol vz1')) {
+        bot.chat(`lol hi ${username}`);
+}
+       else if (lowerMsg.includes('lol hi vz1')) {
+        bot.chat(`hi lol ${username}`);
+}
+       else if (lowerMsg.includes('are you gay vz1')) {
+        bot.chat(`hell nah, but ik you are`);
+}
+       else if (lowerMsg.includes('would you lose vz1')) {
+        bot.chat(`Nah,i'd win`);
+}
 }
 
         if (message.startsWith('!tp ')) {
