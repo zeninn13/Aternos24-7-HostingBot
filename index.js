@@ -329,11 +329,7 @@ function getReconnectDelay() {
     console.log(`[Bot] Throttle detected - extended delay: ${throttleDelay / 1000}s`);
     return throttleDelay;
   }
-  const baseDelay = config.utils['auto-reconnect-delay'] || 3000;
-  const maxDelay = config.utils['max-reconnect-delay'] || 30000;
-  const delay = Math.min(baseDelay * Math.pow(2, botState.reconnectAttempts), maxDelay);
-  const jitter = Math.floor(Math.random() * 2000);
-  return delay + jitter;
+  return 10000;
 }
 
 function createBot() {
