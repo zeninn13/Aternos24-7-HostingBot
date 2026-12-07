@@ -1074,9 +1074,28 @@ if (config.chat?.respond && aiMatch) {
        else if (lowerMsg.includes('me too')) {
         bot.chat(`me three`);
 }
-       else if (lowerMsg.includes('testcmd')) {
+       else if (lowerMsg.includes('testcmd vz1')) {
         bot.chat(`/give dirt`);
 }
+       else if (lowerMsg.includes('come here vz1')) {
+        bot.chat(`why`);
+}
+       else if (lowerMsg.includes('you alive vz1')) {
+        bot.chat(`yep`);
+}
+       else if (lowerMsg.includes('you there vz1')) {
+        bot.chat(`im always here`);
+}
+       else if (lowerMsg.includes('good boy vz1')) {
+        bot.chat(`really nga`);
+}
+       else if (lowerMsg.includes('help me vz1')) {
+        bot.chat(`call VZAI for any help`);
+}
+       else if (lowerMsg.includes('show me your power vz1')) {
+        bot.chat(`/summon lightning_bolt`);
+}
+
 
         if (message.startsWith('!tp ')) {
           if (tpWhitelist.includes(username)) {
