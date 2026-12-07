@@ -943,7 +943,7 @@ Never claim to have performed actions in the game.`
 } finally {
     aiInFlight.delete(username);
 }
-
+  }
 
   const tpWhitelist = config.chat?.tpWhitelist || [];
 
@@ -963,7 +963,7 @@ console.log("[VZAI] Message detected:", message);
 console.log("[VZAI] Match:", aiMatch?.[1]);
 console.log("[VZAI] Respond enabled:", config.chat?.respond);
 
-if (aiMatch) {
+if (config.chat?.respond && aiMatch) {
     console.log("[VZAI] Sending to AI:", aiMatch[1]);
     replyWithAI(username, aiMatch[1]);
     return;
