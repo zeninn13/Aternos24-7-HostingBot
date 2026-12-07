@@ -958,9 +958,10 @@ Never claim to have performed actions in the game.`;
 
         console.log("[VZAI] Answer:", answer);
 
-bot.chat("VZAI TEST MESSAGE");
+console.log("[VZAI] Answer:", answer);
+console.log("[VZAI] Answer length:", answer.length);
 
-console.log("[VZAI] Test message sent");
+bot.chat(answer.slice(0, 200));
     } catch (error) {
         console.error("[VZAI] ERROR:", error);
         bot.chat("VZAI encountered an error. Check console!");
