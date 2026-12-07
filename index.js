@@ -925,8 +925,6 @@ console.log("[VZAI] Gemini HTTP status:", response.status);
 
       if (!response.ok) {
   const details = await response.text();
-console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
-
   console.log("[VZAI] Status:", response.status);
   console.log("[VZAI] Details:", details);
 
@@ -954,7 +952,7 @@ console.log("[VZAI] Extracted reply:", answer);
 console.log("[VZAI] Reply length:", answer.length);
 
 console.log("[VZAI] Sending reply to Minecraft...");
-bot.chat(answer);
+bot.chat(answer.slice(0, 220));
 console.log("[VZAI] Reply sent to Minecraft.");
 
       // Keep the latest 5 conversation exchanges
@@ -963,10 +961,6 @@ console.log("[VZAI] Reply sent to Minecraft.");
       }
 
       aiHistory.set(username, history);
-
-      if (bot && bot.entity) {
-        bot.chat(answer.slice(0, 220));
-      }
 
       } catch (error) {
     console.error("[VZAI] ERROR:", error);
