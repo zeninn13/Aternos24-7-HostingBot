@@ -29,9 +29,9 @@
     "chat-messages": {
       "enabled": true,
       "repeat": true,
-      "repeat-delay": 900,
+      "repeat-delay": 1800,
       "messages": [
-        "MY NAME IS VORTEX ZERO MARK-1 BUT YOU CAN CALL ME VZ1 AND IM THE ONE WHO'S KEEPING EVILIESMP ALIVE"
+        "I see you","everything alr?"
       ]
     },
     "chat-log": true,
