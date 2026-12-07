@@ -863,7 +863,7 @@ function chatModule(bot) {
     try {
       const history = aiHistory.get(username) || [];
 
-      const response = await fetch(
+      const response = await fetchWithRetry(
         `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-2.5-flash'}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: 'POST',
@@ -873,7 +873,7 @@ function chatModule(bot) {
           body: JSON.stringify({
             systemInstruction: {
               parts: [{
-                text: `You are VZ1, a friendly Minecraft server AI.
+                text: `You are VZAI, a friendly Minecraft server AI.
 Your personality is witty, funny, casual and knowledgeable.
 You live inside the Minecraft server EVILIESMP.
 You can talk about Minecraft, gaming, technology and general topics.
