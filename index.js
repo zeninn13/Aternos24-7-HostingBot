@@ -844,132 +844,129 @@ function chatModule(bot) {
   const aiCooldown = new Map();
   const aiInFlight = new Set();
 
+
 async function fetchWithRetry(url, options, maxRetries = 3) {
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
         const response = await fetch(url, options);
 
-        if (response.status !== 503 && response.status !== 429) {
-            return response;
-        }
-
-        if (attempt === maxRetries) {
+        // Retry temporary server errors, not quota errors
+        if (response.status !== 503 || attempt === maxRetries) {
             return response;
         }
 
         const delay = 1000 * Math.pow(2, attempt);
-
-        console.log(`[VZAI] Gemini busy. Retrying in ${delay}ms`);
+        console.log(`[VZAI] Groq busy. Retrying in ${delay}ms`);
 
         await new Promise(resolve => setTimeout(resolve, delay));
     }
 }
 
-  async function replyWithAI(username, question) {
-    const apiKey = process.env.GEMINI_API_KEY;
+async function replyWithAI(username, question) {
+    const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
-      bot.chat("My AI brain isn't connected yet!");
-      return;
+        bot.chat("My AI brain isn't connected yet!");
+        return;
     }
 
     if (aiInFlight.has(username)) return;
 
     const now = Date.now();
+
     if (now - (aiCooldown.get(username) || 0) < 5000) return;
 
     aiCooldown.set(username, now);
     aiInFlight.add(username);
 
     try {
-      const history = aiHistory.get(username) || [];
+        const history = aiHistory.get(username) || [];
 
-console.log("[VZAI] Sending Gemini API request...");
+        // Keep your existing VZAI personality instructions here.
+        const systemPrompt = `You are VZAI, a friendly Minecraft server AI.
 
-const response = await fetchWithRetry(
-        `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-2.5-flash'}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{
-                text: `You are VZAI, a friendly Minecraft server AI.
 Your personality is witty, funny, casual and knowledgeable.
+
 You live inside the Minecraft server EVILIESMP.
 You can talk about Minecraft, gaming, technology and general topics.
+
 Keep responses short, preferably under 35 words.
+
 The player's username is ${username}.
-Never claim to have performed actions in the game.`
-              }]
-            },
-            contents: [
-              ...history,
-              {
-                role: 'user',
-                parts: [{ text: question }]
-              }
-            ],
-            generationConfig: {
-    temperature: 0.7,
-    maxOutputTokens: 1024,
-    thinkingConfig: {
-        thinkingBudget: 0
+
+Never claim to have performed actions in the game.`;
+
+        // Convert existing Gemini history into Groq message format.
+        const messages = [
+            { role: "system", content: systemPrompt },
+            ...history.map(item => ({
+                role: item.role === "model" ? "assistant" : "user",
+                content: item.parts.map(part => part.text || "").join("")
+            })),
+            { role: "user", content: question }
+        ];
+
+        console.log("[VZAI] Sending Groq API request...");
+
+        const response = await fetchWithRetry(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${apiKey}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+                    messages,
+                    max_completion_tokens: 256,
+                    reasoning_effort: "low"
+                })
+            }
+        );
+
+        console.log("[VZAI] Groq HTTP status:", response.status);
+
+        if (!response.ok) {
+            const details = await response.text();
+            console.log("[VZAI] Groq error:", details);
+            throw new Error(`Groq API error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        console.log("[VZAI] Groq response received");
+
+        const answer = data.choices?.[0]?.message?.content
+            ?.trim();
+
+        if (!answer) {
+            console.log("[VZAI] Empty Groq response:", JSON.stringify(data));
+            throw new Error("Empty AI response");
+        }
+
+        history.push(
+            { role: "user", parts: [{ text: question }] },
+            { role: "model", parts: [{ text: answer }] }
+        );
+
+        // Keep latest 5 conversation exchanges
+        if (history.length > 10) {
+            history.splice(0, history.length - 10);
+        }
+
+        aiHistory.set(username, history);
+
+        console.log("[VZAI] Answer:", answer);
+        bot.chat(answer.slice(0, 220));
+
+    } catch (error) {
+        console.error("[VZAI] ERROR:", error);
+        bot.chat("VZAI encountered an error. Check console!");
+    } finally {
+        aiInFlight.delete(username);
     }
 }
-          })
-        }
-      );
-console.log("[VZAI] Gemini HTTP status:", response.status);
 
-      if (!response.ok) {
-  const details = await response.text();
-  console.log("[VZAI] Status:", response.status);
-  console.log("[VZAI] Details:", details);
-
-  throw new Error(`Gemini API error: ${response.status}`);
-}
-
-      const data = await response.json();
-console.log("[VZAI] Gemini JSON received");
-console.log("[VZAI] Raw response:", JSON.stringify(data));
-
-      const answer = data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || '')
-        .join('')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!answer) throw new Error('Empty AI response');
-
-      history.push(
-        { role: 'user', parts: [{ text: question }] },
-        { role: 'model', parts: [{ text: answer }] }
-      );
-
-console.log("[VZAI] Extracted reply:", answer);
-console.log("[VZAI] Reply length:", answer.length);
-
-console.log("[VZAI] Sending reply to Minecraft...");
-bot.chat(answer.slice(0, 220));
-console.log("[VZAI] Reply sent to Minecraft.");
-
-      // Keep the latest 5 conversation exchanges
-      if (history.length > 10) {
-        history.splice(0, history.length - 10);
-      }
-
-      aiHistory.set(username, history);
-
-      } catch (error) {
-    console.error("[VZAI] ERROR:", error);
-    console.error("[VZAI] ERROR MESSAGE:", error.message);
-    bot.chat("VZAI encountered an error. Check console!");
-} finally {
-    aiInFlight.delete(username);
-}
-  }
 
   const tpWhitelist = config.chat?.tpWhitelist || [];
 
