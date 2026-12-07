@@ -912,9 +912,12 @@ Never claim to have performed actions in the game.`
               }
             ],
             generationConfig: {
-              temperature: 0.8,
-              maxOutputTokens: 120
-            }
+    temperature: 0.7,
+    maxOutputTokens: 1024,
+    thinkingConfig: {
+        thinkingBudget: 0
+    }
+}
           })
         }
       );
