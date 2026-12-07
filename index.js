@@ -957,8 +957,10 @@ Never claim to have performed actions in the game.`;
         aiHistory.set(username, history);
 
         console.log("[VZAI] Answer:", answer);
-        bot.chat(answer.slice(0, 220));
 
+bot.chat("VZAI TEST MESSAGE");
+
+console.log("[VZAI] Test message sent");
     } catch (error) {
         console.error("[VZAI] ERROR:", error);
         bot.chat("VZAI encountered an error. Check console!");
