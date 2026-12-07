@@ -956,6 +956,9 @@ Never claim to have performed actions in the game.`
   const aiMatch = message.match(
   /^(?:@vzai|vzai)\s*[,:\s]\s*(.+)$/i
 );
+console.log("[VZAI] Message detected:", message);
+console.log("[VZAI] Match:", aiMatch?.[1]);
+console.log("[VZAI] Respond enabled:", config.chat?.respond);
 
   if (config.chat?.respond && aiMatch) {
     replyWithAI(username, aiMatch[1]);
@@ -971,7 +974,7 @@ Never claim to have performed actions in the game.`
         else if (lowerMsg.includes('bye vz1')) {
         bot.chat(`bye bye ${username}`);
 }
-        else if (lowerMsg.includes('hi vz1') || lowerMsg.includes('hello vz1') || lowerMsg.includes('yo vz1')) {
+        else if (lowerMsg==='hi vz1' || lowerMsg.includes('hello vz1') || lowerMsg.includes('yo vz1')) {
          bot.chat(`Wassup ${username}`);
 }
         else if (lowerMsg.includes('stfu vz1')) {
@@ -995,11 +998,11 @@ Never claim to have performed actions in the game.`
        else if (lowerMsg.includes('would you lose vz1')) {
         bot.chat(`Nah,i'd win`);
 }
-       else if (lowerMsg.includes('lets fight vz1')) {
+       else if (lowerMsg.includes(`let's fight vz1`)) {
         bot.chat('sure, just this once');
 }
-       else if (lowerMsg.includes('nte')) {
-        bot.chat(`i love nte`);
+       else if (lowerMsg.includes('i hate nte')) {
+        bot.chat(`SYBAU ${username}`);
 }
        else if (lowerMsg==='btw') {
         bot.chat(`say btw again, realises `);
@@ -1013,8 +1016,8 @@ Never claim to have performed actions in the game.`
        else if (lowerMsg.includes('how are you vz1')) {
         bot.chat(`never better, wau?`);
 }
-       else if (lowerMsg.includes('i hate nte')) {
-        bot.chat(`SYBAU ${username}`);
+       else if (lowerMsg.includes('nte')) {
+        bot.chat(`i love nte`);
 }
        else if (lowerMsg.includes('i give up')) {
         bot.chat(`gay`);
