@@ -899,6 +899,7 @@ Never claim to have performed actions in the game.`
 
       if (!response.ok) {
   const details = await response.text();
+console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
 
   console.log("[VZAI] Status:", response.status);
   console.log("[VZAI] Details:", details);
