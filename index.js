@@ -899,8 +899,6 @@ Never claim to have performed actions in the game.`
 
       if (!response.ok) {
   const details = await response.text();
-console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
-
   console.log("[VZAI] Status:", response.status);
   console.log("[VZAI] Details:", details);
 
@@ -933,14 +931,13 @@ console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
         bot.chat(answer.slice(0, 220));
       }
 
-      } catch (error) {
-    console.error("[VZAI] ERROR:", error);
-    console.error("[VZAI] ERROR MESSAGE:", error.message);
-    bot.chat("VZAI encountered an error. Check console!");
-}
-} finally {
-    aiInFlight.delete(username);
-}
+    } catch (error) {
+      console.error("[VZAI] ERROR:", error);
+      console.error("[VZAI] ERROR MESSAGE:", error.message);
+      if (bot) bot.chat("VZAI encountered an error. Check console!");
+    } finally {
+      aiInFlight.delete(username);
+    }
   }
 
   const tpWhitelist = config.chat?.tpWhitelist || [];
