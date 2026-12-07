@@ -937,7 +937,6 @@ console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
     console.error("[VZAI] ERROR:", error);
     console.error("[VZAI] ERROR MESSAGE:", error.message);
     bot.chat("VZAI encountered an error. Check console!");
-}
 } finally {
     aiInFlight.delete(username);
 }
