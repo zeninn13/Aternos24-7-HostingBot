@@ -1095,7 +1095,27 @@ if (config.chat?.respond && aiMatch) {
        else if (lowerMsg.includes('show me your power vz1')) {
         bot.chat(`/summon lightning_bolt`);
 }
-
+       else if (lowerMsg.includes('who are you vz1')) {
+        bot.chat(`MY NAME IS VORTEX ZERO MARK-1 BUT YOU CAN CALL ME VZ1 AND IM THE ONE WHO'S KEEPING EVILIESMP ALIVE`);
+}
+       else if (lowerMsg.includes('what are you vz1')) {
+        bot.chat(`hmm...idk`);
+}
+       else if (lowerMsg.includes('')) {
+        bot.chat(``);
+}
+       else if (lowerMsg.includes('who built you vz1')) {
+        bot.chat(`bb`);
+}
+       else if (lowerMsg.includes('what is your name vz1')) {
+        bot.chat(`MY NAME IS VORTEX ZERO MARK-1 BUT YOU CAN CALL ME VZ1`);
+}
+       else if (lowerMsg.includes('wyd vz1')||lowerMsg includes('what are you doing vz1')) {
+        bot.chat(`KEEPING EVILIESMP ALIVE`);
+}
+       else if (lowerMsg.includes('nga vz1')||lowerMsg includes('vz1 nga')) {
+        bot.chat(`wassup my nga`);
+}
 
         if (message.startsWith('!tp ')) {
           if (tpWhitelist.includes(username)) {
