@@ -898,6 +898,7 @@ const response = await fetchWithRetry(
                 text: `You are VZAI, a friendly Minecraft server AI.
 Your personality is witty, funny, casual and knowledgeable.
 You live inside the Minecraft server EVILIESMP.
+BB is the person who built you.
 You can talk about Minecraft, gaming, technology and general topics.
 Keep responses short, preferably under 35 words.
 The player's username is ${username}.
@@ -1011,9 +1012,6 @@ if (config.chat?.respond && aiMatch) {
        else if (lowerMsg.includes('fuck you vz1')) {
         bot.chat(`fuck yourself ${username}`);
 }
-       else if (lowerMsg.includes('bb')) {
-        bot.chat('bb mentioned');
-}
        else if (lowerMsg.includes('hi lol vz1')) {
         bot.chat(`lol hi ${username}`);
 }
@@ -1110,12 +1108,19 @@ if (config.chat?.respond && aiMatch) {
        else if (lowerMsg.includes('what is your name vz1')) {
         bot.chat(`MY NAME IS VORTEX ZERO MARK-1 BUT YOU CAN CALL ME VZ1`);
 }
-       else if (lowerMsg.includes('wyd vz1')||lowerMsg includes('what are you doing vz1')) {
+       else if (lowerMsg.includes('wyd vz1')||lowerMsg.includes('what are you doing vz1')) {
         bot.chat(`KEEPING EVILIESMP ALIVE`);
 }
-       else if (lowerMsg.includes('nga vz1')||lowerMsg includes('vz1 nga')) {
+       else if (lowerMsg.includes('nga vz1')||lowerMsg.includes('vz1 nga')) {
         bot.chat(`wassup my nga`);
 }
+     else if (lowerMsg.includes('wtf vz1')) {
+        bot.chat(`hehe`);
+}
+     else if (lowerMsg.includes('what are you gonna do vz1')) {
+        bot.chat(`terminate you :)`);
+}
+
 
         if (message.startsWith('!tp ')) {
           if (tpWhitelist.includes(username)) {
