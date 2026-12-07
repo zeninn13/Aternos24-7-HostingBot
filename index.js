@@ -934,13 +934,10 @@ console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
       }
 
       } catch (error) {
-    console.error("[VZAI ERROR]", error);
-
-    console.log("[VZAI MESSAGE]:", error.message);
-
-    if (bot && bot.entity) {
-        bot.chat("VZAI encountered an error. Check console!");
-    }
+    console.error("[VZAI] ERROR:", error);
+    console.error("[VZAI] ERROR MESSAGE:", error.message);
+    bot.chat("VZAI encountered an error. Check console!");
+}
 } finally {
     aiInFlight.delete(username);
 }
