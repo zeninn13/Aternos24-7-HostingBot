@@ -950,6 +950,13 @@ console.log("[VZAI] Raw response:", JSON.stringify(data));
         { role: 'model', parts: [{ text: answer }] }
       );
 
+console.log("[VZAI] Extracted reply:", answer);
+console.log("[VZAI] Reply length:", answer.length);
+
+console.log("[VZAI] Sending reply to Minecraft...");
+bot.chat(answer);
+console.log("[VZAI] Reply sent to Minecraft.");
+
       // Keep the latest 5 conversation exchanges
       if (history.length > 10) {
         history.splice(0, history.length - 10);
