@@ -844,6 +844,26 @@ function chatModule(bot) {
   const aiCooldown = new Map();
   const aiInFlight = new Set();
 
+async function fetchWithRetry(url, options, maxRetries = 3) {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(url, options);
+
+        if (response.status !== 503 && response.status !== 429) {
+            return response;
+        }
+
+        if (attempt === maxRetries) {
+            return response;
+        }
+
+        const delay = 1000 * Math.pow(2, attempt);
+
+        console.log(`[VZAI] Gemini busy. Retrying in ${delay}ms`);
+
+        await new Promise(resolve => setTimeout(resolve, delay));
+    }
+}
+
   async function replyWithAI(username, question) {
     const apiKey = process.env.GEMINI_API_KEY;
 
