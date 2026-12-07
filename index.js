@@ -389,16 +389,29 @@ function createBot() {
     }, 150000);
 
     let spawnHandled = false;
-
-    bot.once('spawn', () => {
-console.log("[CHAT TEST] Bot spawned and ready");
-
-setTimeout(() => {
-    console.log("[CHAT TEST] Testing outgoing chat...");
-    bot.chat("HELLO FROM VZAI BOT");
+  bot.chat("HELLO FROM VZAI BOT");
 }, 5000);
       if (spawnHandled) return;
       spawnHandled = true;
+console.log("[CHAT DEBUG] Username:", bot.username);
+console.log("[CHAT DEBUG] Chat setting:", bot.settings?.chat);
+console.log("[CHAT DEBUG] Connected:", bot.player !== null);
+
+bot.on('kicked', (reason) => {
+    console.log("[CHAT DEBUG] Kicked:", reason);
+});
+
+bot.on('messagestr', (message) => {
+    console.log("[CHAT DEBUG] Server message:", message);
+});
+setTimeout(() => {
+    try {
+        console.log("[CHAT DEBUG] Sending test...");
+        bot.chat("HELLO FROM VZAI BOT");
+    } catch (error) {
+        console.error("[CHAT DEBUG] Send failed:", error);
+    }
+}, 5000);
 
       clearBotTimeouts();
       botState.connected = true;
