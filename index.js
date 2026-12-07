@@ -946,6 +946,7 @@ Never claim to have performed actions in the game.`
   const tpWhitelist = config.chat?.tpWhitelist || [];
 
   bot.on('chat', (username, message) => {
+console.log("[CHAT TEST]", username, message);
     if (!bot || username === bot.username) return;
 
     try {
@@ -960,11 +961,11 @@ console.log("[VZAI] Message detected:", message);
 console.log("[VZAI] Match:", aiMatch?.[1]);
 console.log("[VZAI] Respond enabled:", config.chat?.respond);
 
-  if (config.chat?.respond && aiMatch) {
+if (aiMatch) {
+    console.log("[VZAI] Sending to AI:", aiMatch[1]);
     replyWithAI(username, aiMatch[1]);
     return;
-  }
-
+}
 
       if (config.chat?.respond) {
         const lowerMsg = message.toLowerCase();
