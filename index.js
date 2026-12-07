@@ -883,7 +883,9 @@ async function fetchWithRetry(url, options, maxRetries = 3) {
     try {
       const history = aiHistory.get(username) || [];
 
-      const response = await fetchWithRetry(
+console.log("[VZAI] Sending Gemini API request...");
+
+const response = await fetchWithRetry(
         `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-2.5-flash'}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: 'POST',
@@ -916,6 +918,7 @@ Never claim to have performed actions in the game.`
           })
         }
       );
+console.log("[VZAI] Gemini HTTP status:", response.status);
 
       if (!response.ok) {
   const details = await response.text();
@@ -928,6 +931,8 @@ console.log("[VZAI] Raw Gemini response:", JSON.stringify(data, null, 2));
 }
 
       const data = await response.json();
+console.log("[VZAI] Gemini JSON received");
+console.log("[VZAI] Raw response:", JSON.stringify(data));
 
       const answer = data.candidates?.[0]?.content?.parts
         ?.map(part => part.text || '')
