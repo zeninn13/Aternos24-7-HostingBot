@@ -391,6 +391,12 @@ function createBot() {
     let spawnHandled = false;
 
     bot.once('spawn', () => {
+console.log("[CHAT TEST] Bot spawned and ready");
+
+setTimeout(() => {
+    console.log("[CHAT TEST] Testing outgoing chat...");
+    bot.chat("HELLO FROM VZAI BOT");
+}, 5000);
       if (spawnHandled) return;
       spawnHandled = true;
 
