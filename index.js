@@ -932,15 +932,17 @@ Never claim to have performed actions in the game.`
         bot.chat(answer.slice(0, 220));
       }
 
-    } catch (error) {
-      console.log('[AI] Error:', error.message);
-      if (bot && bot.entity) {
-        bot.chat("My AI brain is having trouble. Try again later!");
-      }
-    } finally {
-      aiInFlight.delete(username);
+      } catch (error) {
+    console.error("[VZAI ERROR]", error);
+
+    console.log("[VZAI MESSAGE]:", error.message);
+
+    if (bot && bot.entity) {
+        bot.chat("VZAI encountered an error. Check console!");
     }
-  }
+} finally {
+    aiInFlight.delete(username);
+}
 
 
   const tpWhitelist = config.chat?.tpWhitelist || [];
