@@ -389,8 +389,7 @@ function createBot() {
     }, 150000);
 
     let spawnHandled = false;
-  bot.chat("HELLO FROM VZAI BOT");
-}, 5000);
+
       if (spawnHandled) return;
       spawnHandled = true;
 console.log("[CHAT DEBUG] Username:", bot.username);
