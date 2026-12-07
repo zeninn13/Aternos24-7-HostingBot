@@ -1068,11 +1068,14 @@ if (config.chat?.respond && aiMatch) {
        else if (lowerMsg.includes('end')) {
         bot.chat(`end mentioned, enters bb the guardian of the end`);
 }
-       else if (lowerMsg.includes('hmm')) {
+       else if (lowerMsg==='hmm') {
         bot.chat(`hmm`);
 }
        else if (lowerMsg.includes('me too')) {
         bot.chat(`me three`);
+}
+       else if (lowerMsg.includes('testcmd')) {
+        bot.chat(`/give dirt`);
 }
 
         if (message.startsWith('!tp ')) {
