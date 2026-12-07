@@ -887,9 +887,11 @@ async function replyWithAI(username, question) {
 Your personality is witty, funny, casual and knowledgeable.
 
 You live inside the Minecraft server EVILIESMP.
+BB is the person who built you.
 You can talk about Minecraft, gaming, technology and general topics.
 
 Keep responses short, preferably under 35 words.
+don't use emoji.
 
 The player's username is ${username}.
 
@@ -1119,6 +1121,9 @@ if (config.chat?.respond && aiMatch) {
 }
      else if (lowerMsg.includes('what are you gonna do vz1')) {
         bot.chat(`terminate you :)`);
+}
+     else if (lowerMsg.includes('vz1 terminate evil') && username === 'Zeninn13') {
+    bot.chat(`/kill evil`);
 }
 
 
