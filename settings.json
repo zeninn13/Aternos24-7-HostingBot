@@ -7,7 +7,7 @@
   },
   "server": {
     "ip": "RBDSMPXDNGA.aternos.me",
-    "port": 19132,
+    "port": 25565,
     "version": "",
     "try-creative": false
   },
