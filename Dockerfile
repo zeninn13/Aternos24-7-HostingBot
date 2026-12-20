@@ -16,4 +16,4 @@ COPY . .
 RUN wget -O /app/ViaProxy.jar \
     https://github.com/ViaVersion/ViaProxy/releases/download/v3.5.1/ViaProxy-3.5.1.jar
 
-CMD ["node", "index.js"]
+CMD ["java", "-jar", "/app/ViaProxy.jar", "cli", "--help"]
