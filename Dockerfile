@@ -1,5 +1,6 @@
 
-FROM node:22-trixie-slim
+
+FROM node:22-bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openjdk-21-jre-headless \
@@ -16,4 +17,4 @@ COPY . .
 RUN wget -O /app/ViaProxy.jar \
     https://github.com/ViaVersion/ViaProxy/releases/download/v3.5.1/ViaProxy-3.5.1.jar
 
-CMD ["java", "-jar", "/app/ViaProxy.jar", "cli", "--help"]
+CMD ["java", "-Xms128M", "-Xmx512M", "-jar", "/app/ViaProxy.jar", "cli", "--help"]
