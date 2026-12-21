@@ -17,4 +17,6 @@ COPY . .
 RUN wget -O /app/ViaProxy.jar \
     https://github.com/ViaVersion/ViaProxy/releases/download/v3.5.1/ViaProxy-3.5.1.jar
 
-CMD ["java", "-Xms128M", "-Xmx512M", "-jar", "/app/ViaProxy.jar", "cli", "--help"]
+RUN chmod +x /app/start.sh
+
+CMD ["sh", "/app/start.sh"]
