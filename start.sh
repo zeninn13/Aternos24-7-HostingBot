@@ -7,7 +7,7 @@ echo "[ViaProxy] Starting proxy..."
 java -Xms128M -Xmx384M \
   -jar /app/ViaProxy.jar cli \
   --bind-address "127.0.0.1:25568" \
-  --backend-address "RBDSMPXDNGA.aternos.me:25565" \
+  --backend-address "elver.aternos.host:20526" \
   --auth-method NONE \
   > /app/viaproxy.log 2>&1 &
 
