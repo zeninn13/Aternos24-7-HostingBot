@@ -1,5 +1,6 @@
 
 #!/bin/sh
+set -eu
 
 echo "[ViaProxy] Starting proxy..."
 
@@ -13,7 +14,6 @@ java -Xms128M -Xmx384M \
 PROXY_PID=$!
 
 echo "[ViaProxy] Waiting for proxy..."
-
 sleep 10
 
 if ! kill -0 "$PROXY_PID" 2>/dev/null; then
@@ -22,8 +22,4 @@ if ! kill -0 "$PROXY_PID" 2>/dev/null; then
 fi
 
 echo "[Bot] Starting VZAI bot..."
-
-node index.js &
-BOT_PID=$!
-
-wait "$BOT_PID"
+node index.js
