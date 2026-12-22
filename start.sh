@@ -7,7 +7,6 @@ java -Xms128M -Xmx384M \
   -jar /app/ViaProxy.jar cli \
   --bind-address "127.0.0.1:25568" \
   --backend-address "cuis.aternos.host:20526" \
---target-version "26.3" \
 --auth-method NONE \
   > /app/viaproxy.log 2>&1 &
 
