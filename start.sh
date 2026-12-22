@@ -22,8 +22,11 @@ if ! kill -0 "$PROXY_PID" 2>/dev/null; then
   exit 1
 fi
 
-echo "[ViaProxy] Checking proxy logs..."
+echo "[ViaProxy] Initial logs:"
 cat /app/viaproxy.log
+
+echo "[ViaProxy] Streaming live logs..."
+tail -n 0 -f /app/viaproxy.log &
 
 echo "[Bot] Starting VZAI..."
 node index.js
